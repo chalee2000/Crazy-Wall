@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>กระดานสืบสวน</title>
+<meta name="claude:search" content="กระดานสืบสวนแบบ crazy wall สำหรับปักรูปบุคคล เบอร์โทร ข่าว โน้ต แผนที่ และไทม์ไลน์ แล้วโยงด้วยเชือกสีพร้อมป้ายข้อความ ลากวาง ซูม ค้นหา บันทึกไฟล์ และส่งออก PNG ได้ หน้าตาเป็นไม้ก๊อก กระดาษคราฟต์ หรือวอลเปเปอร์ลายเฟิร์น Investigation board, evidence board, link chart, murder board.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <button id="b-board" aria-haspopup="dialog"><span id="bname">กระดาน</span></button>
+  <label class="find"><span class="vh">ค้นหาบนกระดาน</span><input id="q" type="search" placeholder="ค้นหาชื่อ เบอร์ ข้อความ" autocomplete="off"><output id="qn"></output></label>
+  <span class="grp"><button id="b-undo" class="ic" aria-label="ย้อนกลับ" title="ย้อนกลับ (Ctrl+Z)"></button><button id="b-redo" class="ic" aria-label="ทำซ้ำ" title="ทำซ้ำ (Ctrl+Y)"></button></span>
+  <span id="zoom" class="grp"><button id="z-out" class="ic" aria-label="ซูมออก" title="ซูมออก"></button><button id="z-fit" aria-label="พอดีจอ" title="พอดีจอ (0)">100%</button><button id="z-in" class="ic" aria-label="ซูมเข้า" title="ซูมเข้า"></button></span>
+  <button id="b-png" class="pri" aria-label="ส่งออก PNG"><span class="big">ส่งออก </span>PNG</button>
+  <claude-comment></claude-comment><claude-share></claude-share>
+</header>
+<main>
+  <canvas id="cv" tabindex="0" aria-label="กระดานสืบสวน ลากเพื่อย้าย แตะเพื่อแก้ไข"></canvas>
+  <nav id="rail" aria-label="เครื่องมือ"></nav>
+  <p id="empty" hidden>กระดานยังว่าง กดปุ่มในแถบเครื่องมือเพื่อปักชิ้นแรก</p>
+  <div id="hint" role="status" hidden></div>
+  <aside id="insp" aria-label="รายละเอียดชิ้นงาน" hidden></aside>
+</main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+<input id="f-img" type="file" accept="image/*" multiple hidden><input id="f-open" type="file" accept=".json,application/json" hidden>
+<noscript>แอพนี้ต้องเปิด JavaScript</noscript>
+<script src="js/art.js"></script><script src="js/draw.js"></script><script src="js/samples.js"></script><script src="js/app.js"></script>
+</body>
+</html>
